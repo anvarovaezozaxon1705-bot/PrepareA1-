@@ -108,6 +108,37 @@ input.ans.ok{border-color:var(--ok);background:var(--okBg)}input.ans.no{border-c
 .speed button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
 .speed button.on{border-color:var(--teal);color:var(--teal);font-weight:700}
 @media(max-width:600px){.match .opt{font-size:14px}.tfn .opt{font-size:13px}}
+.ubar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;margin:0 0 6px}
+.lnk{border:0;background:none;color:var(--teal);text-decoration:underline;padding:4px 6px;min-height:36px;font-size:14px}.lnk.badc{color:var(--bad)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:8px 0 18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;min-height:44px}
+.tabs button.on{color:var(--teal);border-bottom-color:var(--teal)}
+.tasks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.task{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 16px}
+.task.done{border-color:var(--ok)}.task[role=button]{cursor:pointer}.task[role=button]:hover{border-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;border-radius:999px;padding:3px 10px;background:light-dark(#eef4f3,#22302f)}.chip.ok{background:var(--okBg);color:var(--ok);font-weight:700}
+.tag.r{background:var(--badBg);color:var(--bad)}
+.mode.asg{border-color:var(--coral)}
+.box{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.box h3{margin:0 0 10px;font-size:18px}
+.box.codebox{border-color:var(--ok);background:var(--okBg)}
+.creds{display:flex;gap:18px;flex-wrap:wrap;font-size:20px;margin-top:6px}
+.two{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.frm{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));align-items:end}
+.lbl{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.inp{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);width:100%;min-height:46px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{border:2px solid var(--line);border-radius:999px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;background:var(--paper)}
+.checks label:has(input:checked){border-color:var(--teal);background:light-dark(#e2f3f1,#163331)}
+.scrollY{max-height:220px;overflow-y:auto}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+details.tk summary{cursor:pointer;list-style:none}details.tk summary::-webkit-details-marker{display:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px}
+.kpis div{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:2px}
+.kpis b{font-size:26px;line-height:1.1}.kpis span{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;z-index:9}
+code{font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -154,6 +185,36 @@ mixT:"Review",mixD:"Unitlar so'zlari va grammatikasi",repeat:"Tinglang va ovoz c
 who:"Sen kimsan?",whoD:"Ism va guruhingizni yozing — o'qituvchi natijalaringizni ko'radi.",name:"Ism va familiya",group:"Guruh / sinf",go:"Boshlash",change:"o'zgartirish",student:"O'quvchi",need:"Ism va guruhni yozing",
 note:"So'zlar Vocabulary list (Prepare 1, 2nd ed.) , Topic vocabulary (Destination A1+) va Vocabulary Bank (English File Elementary) bo'limlaridan olingan. Matn va topshiriqlar mashq uchun yangidan yozilgan. Natijalar saqlanadi va o'qituvchiga yuboriladi."}
 };
+Object.assign(L.ru,{logoutQ:"Выйти из аккаунта?",tDone:"выполнено",dueL:"Срок",late:"просрочено",r_teacher:"Учитель",r_student:"Ученик",r_parent:"Родитель",chPass:"Сменить пароль",
+signIn:"Вход",signInD:"Введи логин и пароль.",firstT:"Первый вход",firstD:"Введи логин и код, которые дал учитель, и придумай свой пароль.",loginL:"Логин",codeL:"Код",passL:"Пароль",newPass:"Новый пароль (не короче 6 символов)",newPass2:"Повтори пароль",
+setPass:"Сохранить и войти",haveAcc:"У меня уже есть пароль",firstBtn:"Первый вход (есть код)",loginNote:"Логин и код для первого входа выдаёт учитель. Забыли пароль — попросите учителя дать новый код.",
+oldPass:"Текущий пароль",save:"Сохранить",saved:"Пароль изменён",pTitle:"Кабинет родителя",pSub:"Задания и результаты вашего ребёнка",noKids:"К вашему аккаунту пока не привязан ученик. Обратитесь к учителю.",
+tasksH:"Задания",noTasks:"Заданий пока нет",resH:"Все результаты",openBooks:"Открыть тренажёр",tabRes:"Результаты",tabTasks:"Задания",tabUsers:"Ученики и родители",
+giveCode:"При первом входе нажмите «Первый вход», введите логин и код и придумайте пароль.",copy:"Скопировать",copied:"Скопировано",close:"Закрыть",siteL:"Сайт",
+addSt:"Добавить ученика",addPa:"Добавить родителя",loginOpt:"Логин (необязательно)",add:"Добавить",kids:"Чей родитель (отметьте ребёнка):",noStud:"Сначала добавьте учеников",
+people:"Все аккаунты",parents:"Родители",roleL:"Роль",statusL:"Вход",active:"пароль создан",edit:"Изменить",newCode:"Новый код",del:"Удалить",
+resetQ:"Выдать новый код? Старый пароль перестанет работать.",delQ:"Удалить аккаунт? Его результаты останутся в таблице.",kidsPrompt:"Логины детей через запятую:",
+newTask:"Новое задание",forWhom:"Кому",groupL:"Группа",oneSt:"Одному ученику",modesL:"Что выполнить:",noteL:"Комментарий (необязательно)",give:"Выдать задание",
+stud1:"Ученик",delTask:"Удалить задание",delTaskQ:"Удалить это задание?",taskGiven:"Задание выдано",myTasks:"Мои задания",noTasksSt:"Новых заданий нет — можно тренироваться в любом юните.",asgTag:"задание",
+e_need:"Заполните все поля",e_net:"Нет связи с сервером. Проверьте интернет.",e_bad_login:"Неверный логин или пароль",e_bad_code:"Неверный логин или код",e_locked:"Слишком много попыток. Подождите 15 минут.",
+e_short_password:"Пароль должен быть не короче 6 символов",e_mismatch:"Пароли не совпадают",e_need_name:"Введите имя",e_need_group:"Введите группу",e_login_taken:"Такой логин уже занят",
+e_bad_login_format:"Логин: латинские буквы и цифры, начинается с буквы, 3–30 символов",e_bad_task:"Выберите юнит и упражнения",e_self:"Нельзя удалить свой аккаунт",e_forbidden:"Нет доступа",e_auth:"Войдите снова",
+e_kids:"Отметьте хотя бы одного ребёнка",e_modes:"Отметьте хотя бы одно упражнение",e_not_found:"Аккаунт не найден"});
+Object.assign(L.uz,{logoutQ:"Akkauntdan chiqasizmi?",tDone:"bajarildi",dueL:"Muddat",late:"muddati o'tdi",r_teacher:"O'qituvchi",r_student:"O'quvchi",r_parent:"Ota-ona",chPass:"Parolni o'zgartirish",
+signIn:"Kirish",signInD:"Login va parolni kiriting.",firstT:"Birinchi kirish",firstD:"O'qituvchi bergan login va kodni kiriting va o'z parolingizni o'ylab toping.",loginL:"Login",codeL:"Kod",passL:"Parol",newPass:"Yangi parol (kamida 6 ta belgi)",newPass2:"Parolni takrorlang",
+setPass:"Saqlash va kirish",haveAcc:"Menda parol bor",firstBtn:"Birinchi kirish (kod bor)",loginNote:"Login va birinchi kirish kodini o'qituvchi beradi. Parolni unutsangiz, o'qituvchidan yangi kod so'rang.",
+oldPass:"Joriy parol",save:"Saqlash",saved:"Parol o'zgartirildi",pTitle:"Ota-ona kabineti",pSub:"Farzandingizning topshiriqlari va natijalari",noKids:"Akkauntingizga hali o'quvchi bog'lanmagan. O'qituvchiga murojaat qiling.",
+tasksH:"Topshiriqlar",noTasks:"Hozircha topshiriq yo'q",resH:"Barcha natijalar",openBooks:"Trenajyorni ochish",tabRes:"Natijalar",tabTasks:"Topshiriqlar",tabUsers:"O'quvchilar va ota-onalar",
+giveCode:"Birinchi marta kirishda «Birinchi kirish» tugmasini bosing, login va kodni kiriting va parol o'ylab toping.",copy:"Nusxa olish",copied:"Nusxa olindi",close:"Yopish",siteL:"Sayt",
+addSt:"O'quvchi qo'shish",addPa:"Ota-ona qo'shish",loginOpt:"Login (ixtiyoriy)",add:"Qo'shish",kids:"Kimning ota-onasi (farzandni belgilang):",noStud:"Avval o'quvchilarni qo'shing",
+people:"Barcha akkauntlar",parents:"Ota-onalar",roleL:"Rol",statusL:"Kirish",active:"parol yaratilgan",edit:"O'zgartirish",newCode:"Yangi kod",del:"O'chirish",
+resetQ:"Yangi kod berilsinmi? Eski parol ishlamay qoladi.",delQ:"Akkaunt o'chirilsinmi? Natijalari jadvalda qoladi.",kidsPrompt:"Farzandlar loginlari vergul bilan:",
+newTask:"Yangi topshiriq",forWhom:"Kimga",groupL:"Guruh",oneSt:"Bitta o'quvchiga",modesL:"Nimani bajarish kerak:",noteL:"Izoh (ixtiyoriy)",give:"Topshiriq berish",
+stud1:"O'quvchi",delTask:"Topshiriqni o'chirish",delTaskQ:"Bu topshiriq o'chirilsinmi?",taskGiven:"Topshiriq berildi",myTasks:"Mening topshiriqlarim",noTasksSt:"Yangi topshiriq yo'q — istalgan unitda mashq qilishingiz mumkin.",asgTag:"topshiriq",
+e_need:"Barcha maydonlarni to'ldiring",e_net:"Server bilan aloqa yo'q. Internetni tekshiring.",e_bad_login:"Login yoki parol noto'g'ri",e_bad_code:"Login yoki kod noto'g'ri",e_locked:"Urinishlar juda ko'p. 15 daqiqa kuting.",
+e_short_password:"Parol kamida 6 ta belgidan iborat bo'lishi kerak",e_mismatch:"Parollar mos kelmadi",e_need_name:"Ismni kiriting",e_need_group:"Guruhni kiriting",e_login_taken:"Bu login band",
+e_bad_login_format:"Login: lotin harflari va raqamlar, harf bilan boshlanadi, 3–30 belgi",e_bad_task:"Unit va mashqlarni tanlang",e_self:"O'z akkauntingizni o'chirib bo'lmaydi",e_forbidden:"Ruxsat yo'q",e_auth:"Qaytadan kiring",
+e_kids:"Kamida bitta farzandni belgilang",e_modes:"Kamida bitta mashqni belgilang",e_not_found:"Akkaunt topilmadi"});
 let lang='ru';try{lang=localStorage.getItem('p1lang')||'ru'}catch(e){}
 let rate=0.9;
 const t=k=>L[lang][k];
@@ -199,119 +260,257 @@ function cover(title,sub,showBack){
  <div class="lang" role="group" aria-label="Language"><button data-l="ru" class="${lang==='ru'?'on':''}">RU</button><button data-l="uz" class="${lang==='uz'?'on':''}">UZ</button></div></div>
  <h1 class="brand">${esc(title)}</h1><p class="sub">${esc(sub)}</p>`;
  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
- const bk=$('#bk');if(bk)bk.onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();location.hash.includes('-')&&ctx?go(ctx.key):go('')};
+ const bk=$('#bk');if(bk)bk.onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();location.hash.includes('-')&&ctx?go(ctx.key):go(me&&me.user.role!=='student'?'books':'')};
 }
 function starsFor(key){const b=store.get('p1:'+key)||{};const v=Object.values(b);if(!v.length)return 0;const avg=v.reduce((a,c)=>a+c,0)/v.length;return v.length<3?Math.min(1,Math.round(avg/34)):Math.round(avg/34)}
 const starHtml=n=>`<div class="stars" aria-label="${n}/3">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</div>`;
 let state={};
 
-/* ---------- student & sync ---------- */
-let student=store.get('p1student');
+/* ---------- account & sync ---------- */
+let me=store.get('p1me'); // {token, user:{login,role,name,group,children}}
+try{localStorage.removeItem('p1student');localStorage.removeItem('p1teacher')}catch(e){}
+let myD=null,tD=null,tTab='res',tGroup='',tStud=null,tNew=null,tFilter='',pKid=0;
+function api(action,data){
+ if(!SHEET_URL)return Promise.reject(new Error('noSheet'));
+ return fetch(SHEET_URL,{method:'POST',body:JSON.stringify(Object.assign({action,token:me&&me.token},data||{}))}).then(r=>r.json()).then(j=>{if(j&&j.err==='auth'&&me&&action!=='logout'){dropMe();go('')}return j||{}})}
+function setMe(m){me=m;store.set('p1me',m)}
+function clearLocal(){try{for(const k of Object.keys(localStorage))if(k.startsWith('p1:'))localStorage.removeItem(k)}catch(e){}}
+function dropMe(){setMe(null);myD=null;tD=null;tStud=null;tNew=null;clearLocal()}
+function logout(){if(!confirm(t('logoutQ')))return;flush().finally(()=>{api('logout').catch(()=>{});dropMe();go('')})}
 function mergeBest(best){for(const k in best||{}){const key='p1:'+k;const b=store.get(key)||{};for(const m in best[k]){const p=+best[k][m];if(b[m]==null||p>b[m])b[m]=p}store.set(key,b)}}
-function pullBest(){if(!SHEET_URL||!student)return Promise.resolve();
- return fetch(SHEET_URL+'?name='+encodeURIComponent(student.name)+'&group='+encodeURIComponent(student.group)).then(r=>r.json()).then(j=>{if(j&&j.best){mergeBest(j.best)}}).catch(()=>{})}
-function flush(){if(!SHEET_URL)return;const q=store.get('p1queue')||[];if(!q.length)return;
- fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({items:q})}).then(()=>store.set('p1queue',(store.get('p1queue')||[]).slice(q.length))).catch(()=>{})}
-function report(r){if(!student)return;const q=store.get('p1queue')||[];q.push(Object.assign({name:student.name,group:student.group,time:new Date().toISOString()},r));store.set('p1queue',q.slice(-200));flush()}
-function login(){
- cover(book.name+' — '+t('trainer'),t('sub'),false);
- $('#app').innerHTML=`<div class="card" style="max-width:480px"><p class="q">${t('who')}</p><p class="hint">${t('whoD')}</p>
- <label class="hint" for="nm" style="display:block;margin:0 0 4px">${t('name')}</label><input class="ans" id="nm" autocomplete="name" maxlength="60">
- <label class="hint" for="gr" style="display:block;margin:0 0 4px">${t('group')}</label><input class="ans" id="gr" maxlength="30">
- <div class="fb" id="fb"></div><div class="row" style="margin-top:6px;justify-content:space-between"><button class="btn" id="lg">${t('go')}</button><button class="btn ghost" id="tch">${t('iamT')}</button></div></div>`;
- $('#tch').onclick=()=>go('teacher');
- const f=()=>{const n=$('#nm').value.trim().replace(/\s+/g,' '),g=$('#gr').value.trim();if(!n||!g){const fb=$('#fb');fb.className='fb no';fb.textContent=t('need');return}
-  student={name:n,group:g};store.set('p1student',student);$('#lg').disabled=true;pullBest().then(()=>route())};
- $('#lg').onclick=f;['#nm','#gr'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter')f()});$('#nm').focus();
+function applyScores(sc){const best={};(sc||[]).forEach(s=>{const b=best[s.unit]=best[s.unit]||{};b[s.mode]=Math.max(b[s.mode]||0,s.pct)});mergeBest(best)}
+function loadMy(){return api('myData').then(j=>{if(j.ok){myD=j;setMe({token:me.token,user:j.user});if(me.user.role==='student')applyScores(j.scores)}return j})}
+let flushing=null;
+function flush(){if(flushing)return flushing;if(!me||me.user.role!=='student')return Promise.resolve();const q=store.get('p1queue')||[];if(!q.length)return Promise.resolve();
+ flushing=api('report',{items:q}).then(j=>{if(j.ok){const cur=store.get('p1queue')||[];store.set('p1queue',cur.filter(x=>!q.some(y=>y.time===x.time)))}}).catch(()=>{}).finally(()=>{flushing=null});return flushing}
+function report(r){if(!me||me.user.role!=='student')return;const it=Object.assign({time:new Date().toISOString()},r);const q=store.get('p1queue')||[];q.push(it);store.set('p1queue',q.slice(-300));
+ if(myD&&myD.scores)myD.scores.push(Object.assign({login:me.user.login},it));flush()}
+const errMsg=e=>t('e_'+e)||t('e_net');
+
+/* ---------- helpers for units & tasks ---------- */
+function unitInfo(key){const m=String(key).match(/^([de]?)([ur])(\d+)$/);if(!m)return null;const bk=BOOKS[m[1]||'p'];if(!bk)return null;const n=+m[3];
+ if(m[2]==='u'){const u=bk.units.find(x=>x.n===n);if(!u)return null;return{bk,kind:'unit',units:[u],short:`${u.code?'Lesson '+u.code:t('unit')+' '+u.n}: ${u.title}`,label:`${bk.name} · ${u.code?'Lesson '+u.code:t('unit')+' '+u.n}: ${u.title}`,sub:bk.name+' · '+uname(u)}}
+ const r=bk.rev[n-1];if(!r)return null;const nm=`${bk.revName||'Review'} ${n}`;return{bk,kind:'rev',units:bk.units.filter(u=>u.n>=r[0]&&u.n<=r[1]),short:nm,label:`${bk.name} · ${nm}`,sub:`${bk.name} · ${t('units')} ${r[0]}–${r[1]}`}}
+function availModes(bk,us,kind){const hasV=words(us).length>0,hasG=us.some(u=>u.grammar),hasF=us.some(u=>u.forms),hasR=us.some(u=>u.reading);
+ return{vocab:hasV?MODES.vocab:[],gram:[hasG&&['gram','gram'],hasF&&['form','pen'],hasR&&['read','book']].filter(Boolean),
+  listen:[bk.id==='p'&&kind==='unit'&&us[0].n===0&&['abc','abc'],hasV&&['lw','ear'],hasG&&['dict','ear'],hasR&&['lt','ear']].filter(Boolean)}}
+const modeList=ui=>{const a=availModes(ui.bk,ui.units,ui.kind);return[...a.vocab,...a.gram,...a.listen].map(x=>x[0])};
+const fmtDay=d=>d?d.split('-').reverse().join('.'):'';
+function taskStat(tk,scores){const since=new Date(tk.created).getTime()-36e5;
+ const per=tk.modes.map(m=>{const ss=(scores||[]).filter(s=>s.unit===tk.unit&&s.mode===m&&new Date(s.time).getTime()>=since);return{m,best:ss.length?Math.max(...ss.map(s=>s.pct)):null}});
+ return{per,done:per.filter(x=>x.best!=null).length,all:per.length}}
+function taskCard(tk,scores,click){const ui=unitInfo(tk.unit);if(!ui)return'';const st=taskStat(tk,scores),full=st.done===st.all;
+ const late=tk.due&&!full&&new Date(tk.due+'T23:59:59')<new Date();
+ return `<div class="task${full?' done':''}"${click?` data-k="${esc(tk.unit)}" role="button" tabindex="0"`:''}>
+ <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><b>${esc(ui.label)}</b><span class="tag ${full?'g':late?'r':'v'}" style="flex:none">${full?'✓ '+t('tDone'):st.done+' / '+st.all}</span></div>
+ <div class="chips">${st.per.map(p=>`<span class="chip${p.best!=null?' ok':''}">${esc(t(p.m)||p.m)}${p.best!=null?' · '+p.best+'%':''}</span>`).join('')}</div>
+ ${tk.due||tk.note?`<p class="hint" style="margin:8px 0 0">${tk.due?`${t('dueL')}: ${fmtDay(tk.due)}${late?` · <b class="badc">${t('late')}</b>`:''}`:''}${tk.note?(tk.due?' · ':'')+esc(tk.note):''}</p>`:''}</div>`}
+function bindTasks(){document.querySelectorAll('.task[data-k]').forEach(b=>{b.onclick=()=>go(b.dataset.k);b.onkeydown=e=>{if(e.key==='Enter')b.click()}})}
+function resultsTable(sc){const my=sc.slice().sort((a,b)=>new Date(b.time)-new Date(a.time));if(!my.length)return `<div class="box"><p class="hint" style="margin:0">${t('empty')}</p></div>`;
+ return `<div class="scroll"><table class="tt stack"><thead><tr><th>${t('when')}</th><th>${t('task')}</th><th class="num">${t('res')}</th><th>${t('mist')}</th></tr></thead><tbody>${my.map(r=>{const ui=unitInfo(r.unit);return `<tr><td>${esc(fmtD(r.time))}</td><td>${esc(ui?ui.label:r.unit)}<br><span class="hint">${esc(t(r.mode)||r.mode)}</span></td><td class="num"><b class="${r.pct>=80?'okc':r.pct<50?'badc':''}">${r.pct}%</b><br><span class="hint">${r.score}/${r.total}</span></td><td class="mi">${esc(r.mistakes||'')}</td></tr>`}).join('')}</tbody></table></div>`}
+function statLine(sc){const n=sc.length,avg=n?Math.round(sc.reduce((a,s)=>a+s.pct,0)/n):0,last=n?sc.reduce((m,s)=>new Date(s.time)>new Date(m)?s.time:m,sc[0].time):null;
+ return `<div class="kpis"><div><b>${n}</b><span>${t('att')}</span></div><div><b class="${n?avg>=80?'okc':avg<50?'badc':'':''}">${n?avg+'%':'—'}</b><span>${t('avg')}</span></div><div><b style="font-size:18px">${last?esc(fmtD(last)):'—'}</b><span>${t('last')}</span></div></div>`}
+function fmtD(d){const x=new Date(d);return isNaN(x)?String(d):x.toLocaleDateString(lang==='ru'?'ru-RU':'uz-UZ',{day:'2-digit',month:'2-digit'})+' '+x.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function userBar(extra){return `<div class="ubar"><span>${esc(t('r_'+me.user.role))}: <b>${esc(me.user.name)}</b>${me.user.group?' · '+esc(me.user.group):''}</span><span class="row" style="gap:6px">${extra||''}<button class="lnk" id="pwB">${t('chPass')}</button><button class="lnk" id="loB">${t('logout')}</button></span></div>`}
+function bindBar(){const lo=$('#loB');if(lo)lo.onclick=logout;const pw=$('#pwB');if(pw)pw.onclick=passPage}
+const fld=(id,label,type,ac,extra)=>`<label class="hint" for="${id}" style="display:block;margin:0 0 4px">${label}</label><input class="ans" id="${id}" type="${type}" autocomplete="${ac}" autocapitalize="off" spellcheck="false" ${extra||''}>`;
+const loadingBox=()=>`<div class="box"><p class="hint" style="margin:0">${t('loading')}</p></div>`;
+
+/* ---------- sign in ---------- */
+function loginPage(first){
+ cover('Prepare 1 — '+t('trainer'),t('sub'),false);
+ $('#app').innerHTML=`<div class="card" style="max-width:480px"><p class="q">${first?t('firstT'):t('signIn')}</p><p class="hint">${first?t('firstD'):t('signInD')}</p>
+ ${fld('lg',t('loginL'),'text','username')}
+ ${first?fld('cd',t('codeL'),'text','one-time-code','inputmode="numeric" maxlength="6"')+fld('p1',t('newPass'),'password','new-password')+fld('p2',t('newPass2'),'password','new-password'):fld('pw',t('passL'),'password','current-password')}
+ <div class="fb" id="fb"></div><div class="row" style="margin-top:6px;justify-content:space-between"><button class="btn" id="go">${first?t('setPass'):t('enter')}</button><button class="btn ghost" id="sw">${first?t('haveAcc'):t('firstBtn')}</button></div></div>
+ <p class="note">${t('loginNote')}</p>`;
+ const fb=m=>{const f=$('#fb');f.className='fb no';f.textContent=m};
+ $('#sw').onclick=()=>go(first?'':'first');
+ const f=()=>{const lg=$('#lg').value.trim().toLowerCase();if(!lg)return fb(t('e_need'));
+  let data;if(first){const cd=$('#cd').value.trim(),p1=$('#p1').value,p2=$('#p2').value;if(!cd||!p1)return fb(t('e_need'));if(p1.length<6)return fb(t('e_short_password'));if(p1!==p2)return fb(t('e_mismatch'));data={login:lg,code:cd,password:p1}}
+  else{const pw=$('#pw').value;if(!pw)return fb(t('e_need'));data={login:lg,password:pw}}
+  $('#go').disabled=true;
+  api(first?'activate':'login',data).then(j=>{if(!j.ok){$('#go').disabled=false;return fb(errMsg(j.err))}
+   clearLocal();setMe({token:j.token,user:j.user});myD=null;tD=null;
+   if(j.user.role==='teacher'){go('');return}
+   loadMy().finally(()=>{location.hash='';route()})}).catch(()=>{$('#go').disabled=false;fb(t('e_net'))})};
+ $('#go').onclick=f;document.querySelectorAll('#app input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')f()});$('#lg').focus();
+}
+function passPage(){
+ cover(t('chPass'),me.user.name,true);
+ $('#app').innerHTML=`<div class="card" style="max-width:480px">${fld('op',t('oldPass'),'password','current-password')}${fld('p1',t('newPass'),'password','new-password')}${fld('p2',t('newPass2'),'password','new-password')}<div class="fb" id="fb"></div><div class="row" style="margin-top:6px"><button class="btn" id="go">${t('save')}</button></div></div>`;
+ const fb=(m,ok)=>{const f=$('#fb');f.className='fb '+(ok?'ok':'no');f.textContent=m};
+ $('#bk').onclick=()=>route();
+ $('#go').onclick=()=>{const op=$('#op').value,p1=$('#p1').value,p2=$('#p2').value;if(!op||!p1)return fb(t('e_need'));if(p1.length<6)return fb(t('e_short_password'));if(p1!==p2)return fb(t('e_mismatch'));
+  $('#go').disabled=true;api('password',{old:op,password:p1}).then(j=>{$('#go').disabled=false;j.ok?fb(t('saved'),true):fb(errMsg(j.err))}).catch(()=>{$('#go').disabled=false;fb(t('e_net'))})};
+}
+
+/* ---------- parent ---------- */
+function parentHome(){
+ cover(t('pTitle'),t('pSub'),false);
+ if(!myD){$('#app').innerHTML=userBar()+loadingBox();bindBar();loadMy().then(j=>{if(!j.ok)$('#app').innerHTML=userBar()+`<div class="box"><p class="hint" style="margin:0">${errMsg(j.err)}</p></div>`,bindBar();else if(me&&!location.hash.slice(1))parentHome()}).catch(()=>{$('#app').innerHTML=userBar()+`<div class="box"><p class="hint" style="margin:0">${t('e_net')}</p></div>`;bindBar()});return}
+ const kids=myD.children||[];const k=kids[Math.min(pKid,kids.length-1)];
+ $('#app').innerHTML=`${userBar(`<button class="lnk" id="rf">${t('refresh')}</button>`)}
+ ${!kids.length?`<div class="box"><p class="hint" style="margin:0">${t('noKids')}</p></div>`:`
+ ${kids.length>1?`<div class="speed" style="flex-wrap:wrap;margin:0 0 10px">${kids.map((c,i)=>`<button data-kid="${i}" class="${c===k?'on':''}">${esc(c.name)}</button>`).join('')}</div>`:''}
+ <h2>${esc(k.name)} <span class="hint">· ${esc(k.group)}</span></h2>${statLine(k.scores)}
+ <h2>${t('tasksH')}</h2>${k.tasks.length?`<div class="tasks">${k.tasks.slice().reverse().map(tk=>taskCard(tk,k.scores,false)).join('')}</div>`:`<p class="hint">${t('noTasks')}</p>`}
+ <h2>${t('resH')}</h2>${resultsTable(k.scores)}`}
+ <p class="note"><button class="lnk" id="bkB">${t('openBooks')}</button></p>`;
+ bindBar();$('#rf').onclick=()=>{myD=null;parentHome()};$('#bkB').onclick=()=>go('books');
+ document.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{pKid=+b.dataset.kid;parentHome()});
 }
 
 /* ---------- teacher ---------- */
-let tRows=null,tGroup='',tStud=null;
-function ulabel(k){const m=String(k).match(/^([de]?)([ur])(\d+)$/);if(!m)return k;const n=+m[3];if(m[1]==='e')return 'English File · '+(m[2]==='u'?'Lesson '+(((n-1)/3|0)+1)+'ABC'[(n-1)%3]:'File '+n);return (m[1]?'Destination':'Prepare')+' · '+(m[2]==='u'?'Unit ':'Review ')+n}
-function fmtD(d){const x=new Date(d);return isNaN(x)?String(d):x.toLocaleDateString(lang==='ru'?'ru-RU':'uz-UZ',{day:'2-digit',month:'2-digit'})+' '+x.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
 function teacher(){
- cover(t('tTitle'),'Prepare 1 · Destination A1+ · English File — '+(lang==='ru'?'результаты учеников':"o'quvchilar natijalari"),true);
- const bk=$('#bk');if(bk)bk.onclick=()=>{tStud?(tStud=null,tView()):go('')};
- const pass=store.get('p1teacher');
- if(!pass)return tLogin();
- if(tRows)return tView();
- tLoad(pass);
+ cover(t('tTitle'),'Prepare 1 · Destination A1+ · English File',false);
+ const tabs=[['res',t('tabRes')],['tasks',t('tabTasks')],['users',t('tabUsers')]];
+ const head=`${userBar(`<button class="lnk" id="rf">${t('refresh')}</button><button class="lnk" id="bkB">${t('openBooks')}</button>`)}<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tTab===k}" class="${tTab===k?'on':''}">${l}</button>`).join('')}</div>`;
+ const bindHead=()=>{bindBar();$('#rf').onclick=()=>{tD=null;teacher()};$('#bkB').onclick=()=>go('books');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tTab=b.dataset.tab;tStud=null;teacher()})};
+ if(!tD){$('#app').innerHTML=head+loadingBox();bindHead();
+  api('tData').then(j=>{if(!me||me.user.role!=='teacher')return;if(!j.ok){$('#app').innerHTML=head+`<div class="box"><p class="hint" style="margin:0">${errMsg(j.err)}</p></div>`;bindHead();return}tD=j;teacher()})
+   .catch(()=>{$('#app').innerHTML=head+`<div class="box"><p class="hint" style="margin:0">${t('e_net')}</p></div>`;bindHead()});return}
+ $('#app').innerHTML=head+'<div id="tb"></div>';bindHead();
+ ({res:tResults,tasks:tTasks,users:tUsers})[tTab]();
 }
-function tLogin(msg){
- $('#app').innerHTML=`<div class="card" style="max-width:480px"><p class="q">${t('tTitle')}</p>
- <label class="hint" for="tp" style="display:block;margin:0 0 4px">${t('pass')}</label><input class="ans" id="tp" type="password" autocomplete="current-password">
- <div class="fb ${msg?'no':''}" id="fb">${msg?esc(msg):''}</div><div class="row" style="margin-top:6px"><button class="btn" id="tl">${t('enter')}</button></div></div>`;
- const f=()=>{const p=$('#tp').value;if(!p)return;tLoad(p)};$('#tl').onclick=f;$('#tp').onkeydown=e=>{if(e.key==='Enter')f()};$('#tp').focus();
+const students=()=>tD.users.filter(u=>u.role==='student').sort((a,b)=>a.group.localeCompare(b.group)||a.name.localeCompare(b.name));
+const groupsOf=()=>[...new Set(students().map(u=>u.group))].sort();
+function tCall(action,data,btn){if(btn)btn.disabled=true;return api(action,data).then(j=>{if(btn)btn.disabled=false;if(!j.ok){alert(errMsg(j.err));return null}return j}).catch(()=>{if(btn)btn.disabled=false;alert(t('e_net'));return null})}
+
+function tUsers(){
+ const st=students(),groups=groupsOf();
+ const list=tD.users.filter(u=>!tFilter||(tFilter==='@p'?u.role==='parent':u.role==='student'&&u.group===tFilter)).sort((a,b)=>(a.role>b.role?1:a.role<b.role?-1:0)||a.group.localeCompare(b.group)||a.name.localeCompare(b.name));
+ const nameOf=lg=>{const u=tD.users.find(x=>x.login===lg);return u?u.name:lg};
+ $('#tb').innerHTML=`${tNew?`<div class="box codebox"><b>${esc(tNew.name)}</b> — ${esc(t('r_'+tNew.role))}<div class="creds"><span>${t('loginL')}: <b>${esc(tNew.login)}</b></span><span>${t('codeL')}: <b>${esc(tNew.code)}</b></span></div><p class="hint" style="margin:6px 0 0">${t('giveCode')}</p><div class="row" style="margin-top:8px"><button class="btn ghost sm" id="cpy">${t('copy')}</button><button class="lnk" id="cls">${t('close')}</button></div></div>`:''}
+ <div class="two">
+ <div class="box"><h3>${t('addSt')}</h3><div class="frm">
+  <label class="lbl">${t('name')}<input class="inp" id="sN" maxlength="80"></label>
+  <label class="lbl">${t('group')}<input class="inp" id="sG" maxlength="30" list="grl"></label>
+  <label class="lbl">${t('loginOpt')}<input class="inp" id="sL" maxlength="30" autocapitalize="off" spellcheck="false"></label></div>
+  <datalist id="grl">${groups.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+  <div class="row" style="margin-top:10px"><button class="btn" id="sAdd">${t('add')}</button></div></div>
+ <div class="box"><h3>${t('addPa')}</h3><div class="frm">
+  <label class="lbl">${t('name')}<input class="inp" id="pN" maxlength="80"></label>
+  <label class="lbl">${t('loginOpt')}<input class="inp" id="pL" maxlength="30" autocapitalize="off" spellcheck="false"></label></div>
+  <p class="hint" style="margin:10px 0 6px">${t('kids')}</p>${st.length?`<div class="checks scrollY">${st.map(s=>`<label><input type="checkbox" value="${esc(s.login)}">${esc(s.name)} <span class="hint" style="margin:0">· ${esc(s.group)}</span></label>`).join('')}</div>`:`<p class="hint">${t('noStud')}</p>`}
+  <div class="row" style="margin-top:10px"><button class="btn" id="pAdd">${t('add')}</button></div></div>
+ </div>
+ <h2>${t('people')} <span class="hint">· ${list.length}</span></h2>
+ <div class="speed" style="flex-wrap:wrap;margin-bottom:10px">${[['',t('allG')],...groups.map(g=>[g,g]),['@p',t('parents')]].map(([k,l])=>`<button data-f="${esc(k)}" class="${tFilter===k?'on':''}">${esc(l)}</button>`).join('')}</div>
+ <div class="scroll"><table class="tt stack"><thead><tr><th>${t('name')}</th><th>${t('roleL')}</th><th>${t('group')}</th><th>${t('loginL')}</th><th>${t('statusL')}</th><th></th></tr></thead><tbody>${list.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td>${esc(t('r_'+u.role))}</td><td>${u.role==='parent'?esc(u.children.map(nameOf).join(', ')||'—'):esc(u.group||'—')}</td><td><code>${esc(u.login)}</code></td><td>${u.active?`<span class="okc">✓ ${t('active')}</span>`:`${t('codeL')}: <b>${esc(u.code)}</b>`}</td>
+  <td><div class="row" style="gap:4px">${u.role!=='teacher'?`<button class="lnk" data-ed="${esc(u.login)}">${t('edit')}</button>`:''}<button class="lnk" data-rs="${esc(u.login)}">${t('newCode')}</button>${u.login!==me.user.login?`<button class="lnk badc" data-del="${esc(u.login)}">${t('del')}</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`;
+ const after=j=>{if(!j)return;const i=tD.users.findIndex(u=>u.login===j.user.login);if(i<0)tD.users.push(j.user);else tD.users[i]=j.user;tNew=j.user.code?j.user:null;tUsers();window.scrollTo(0,0)};
+ $('#sAdd').onclick=e=>{const name=$('#sN').value.trim(),group=$('#sG').value.trim();if(!name||!group)return alert(t('e_need'));tCall('addUser',{role:'student',name,group,login:$('#sL').value.trim()},e.target).then(after)};
+ $('#pAdd').onclick=e=>{const name=$('#pN').value.trim();if(!name)return alert(t('e_need'));const children=[...document.querySelectorAll('.checks input:checked')].map(x=>x.value);if(!children.length)return alert(t('e_kids'));tCall('addUser',{role:'parent',name,children,login:$('#pL').value.trim()},e.target).then(after)};
+ if(tNew){$('#cls').onclick=()=>{tNew=null;tUsers()};$('#cpy').onclick=()=>{const s=`${tNew.name}\n${t('siteL')}: ${location.href.split('#')[0]}\n${t('loginL')}: ${tNew.login}\n${t('codeL')}: ${tNew.code}\n${t('giveCode')}`;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{$('#cpy').textContent='✓ '+t('copied')}).catch(()=>prompt(t('copy'),s))}}
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{tFilter=b.dataset.f;tUsers()});
+ document.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{if(confirm(t('resetQ')))tCall('resetUser',{login:b.dataset.rs},b).then(after)});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm(t('delQ')))return;tCall('delUser',{login:b.dataset.del},b).then(j=>{if(!j)return;tD.users=tD.users.filter(u=>u.login!==b.dataset.del);tUsers()})});
+ document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const u=tD.users.find(x=>x.login===b.dataset.ed);
+  const name=prompt(t('name'),u.name);if(name===null)return;let data={login:u.login,name};
+  if(u.role==='student'){const g=prompt(t('group'),u.group);if(g===null)return;data.group=g}
+  else{const c=prompt(t('kidsPrompt')+'\n'+students().map(s=>s.login+' — '+s.name).join('\n'),u.children.join(', '));if(c===null)return;data.children=c.split(',').map(x=>x.trim()).filter(Boolean)}
+  tCall('editUser',data,b).then(j=>{if(j){const i=tD.users.findIndex(x=>x.login===j.user.login);if(i>=0)tD.users[i]=j.user;tUsers()}})});
 }
-function tLoad(pass){
- if(!SHEET_URL)return tLogin(t('noSheet'));
- $('#app').innerHTML=`<div class="card"><p class="hint" style="margin:0">${t('loading')}</p></div>`;
- fetch(SHEET_URL+'?teacher=1&pass='+encodeURIComponent(pass)).then(r=>r.json()).then(j=>{
-  if(!j||!j.ok){store.set('p1teacher',null);return tLogin(t('badPass'))}
-  store.set('p1teacher',pass);tRows=j.rows.map(r=>({d:r[0],name:String(r[1]),group:String(r[2]),unit:String(r[3]),mode:String(r[4]),score:+r[5],total:+r[6],pct:+r[7],miss:String(r[8]||'')}));tView();
- }).catch(()=>tLogin(t('netErr')));
+
+function tTasks(){
+ const groups=groupsOf(),st=students();
+ const sel=tTasks.sel||(tTasks.sel={bk:'p',unit:'u1',modes:null});
+ const bk=BOOKS[sel.bk];
+ const opts=[...bk.units.map(u=>[bk.pre+'u'+u.n,`${u.code||u.n}. ${u.title}`]),...bk.rev.map((r,i)=>[bk.pre+'r'+(i+1),`${bk.revName||'Review'} ${i+1} (${r[0]}–${r[1]})`])];
+ if(!opts.some(o=>o[0]===sel.unit))sel.unit=opts[0][0];
+ const ui=unitInfo(sel.unit),ml=modeList(ui);if(!sel.modes)sel.modes=ml.filter(m=>m!=='cards');
+ const target=tk=>st.filter(s=>tk.group==='*'||tk.group===s.group||tk.group==='@'+s.login);
+ const scoresOf=lg=>tD.scores.filter(s=>s.login===lg);
+ const gName=g=>g==='*'?t('allG'):g[0]==='@'?(st.find(s=>'@'+s.login===g)||{name:g.slice(1)}).name:g;
+ const tasks=tD.tasks.slice().sort((a,b)=>new Date(b.created)-new Date(a.created));
+ $('#tb').innerHTML=`<div class="box"><h3>${t('newTask')}</h3><div class="frm">
+  <label class="lbl">${t('forWhom')}<select class="inp" id="kG"><option value="*">${t('allG')}</option>${groups.map(g=>`<option value="${esc(g)}"${sel.group===g?' selected':''}>${t('groupL')} ${esc(g)}</option>`).join('')}${st.length?`<optgroup label="${t('oneSt')}">${st.map(s=>`<option value="@${esc(s.login)}"${sel.group==='@'+s.login?' selected':''}>${esc(s.name)} · ${esc(s.group)}</option>`).join('')}</optgroup>`:''}</select></label>
+  <label class="lbl">${t('bookL')}<select class="inp" id="kB">${Object.values(BOOKS).map(b=>`<option value="${b.id}"${b.id===sel.bk?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
+  <label class="lbl">${t('unit')}<select class="inp" id="kU">${opts.map(([k,l])=>`<option value="${k}"${k===sel.unit?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
+  <label class="lbl">${t('dueL')}<input class="inp" type="date" id="kD" value="${esc(sel.due||'')}"></label></div>
+  <p class="hint" style="margin:12px 0 6px">${t('modesL')}</p><div class="checks">${ml.map(m=>`<label><input type="checkbox" value="${m}"${sel.modes.includes(m)?' checked':''}>${esc(t(m))}</label>`).join('')}</div>
+  <label class="lbl" style="margin-top:10px">${t('noteL')}<input class="inp" id="kN" maxlength="300" value="${esc(sel.note||'')}"></label>
+  <div class="row" style="margin-top:12px"><button class="btn" id="kAdd">${t('give')}</button></div></div>
+ <h2>${t('tasksH')} <span class="hint">· ${tasks.length}</span></h2>
+ ${tasks.length?tasks.map(tk=>{const ui=unitInfo(tk.unit),who=target(tk),full=who.filter(s=>{const x=taskStat(tk,scoresOf(s.login));return x.done===x.all}).length;
+  return `<details class="box tk"><summary><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><span><b>${esc(ui?ui.label:tk.unit)}</b><br><span class="hint">${esc(gName(tk.group))} · ${tk.modes.map(m=>esc(t(m)||m)).join(', ')}${tk.due?' · '+t('dueL')+' '+fmtDay(tk.due):''}${tk.note?' · '+esc(tk.note):''}</span></span><span class="tag ${who.length&&full===who.length?'g':'v'}" style="flex:none">${full} / ${who.length}</span></div></summary>
+  <div class="scroll" style="margin-top:10px"><table class="tt stack"><thead><tr><th>${t('stud1')}</th>${tk.modes.map(m=>`<th class="num">${esc(t(m)||m)}</th>`).join('')}</tr></thead><tbody>${who.map(s=>{const x=taskStat(tk,scoresOf(s.login));return `<tr><td><b>${esc(s.name)}</b> <span class="hint">· ${esc(s.group)}</span></td>${x.per.map(p=>`<td class="num">${p.best==null?'<span class="hint">—</span>':`<b class="${p.best>=80?'okc':p.best<50?'badc':''}">${p.best}%</b>`}</td>`).join('')}</tr>`}).join('')||`<tr><td class="hint">${t('noStud')}</td></tr>`}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="lnk badc" data-dt="${esc(tk.id)}">${t('delTask')}</button></div></details>`}).join(''):`<p class="hint">${t('noTasks')}</p>`}`;
+ const keep=()=>{sel.group=$('#kG').value;sel.due=$('#kD').value;sel.note=$('#kN').value;sel.modes=[...document.querySelectorAll('.checks input:checked')].map(x=>x.value)};
+ $('#kB').onchange=()=>{keep();sel.bk=$('#kB').value;sel.unit='';sel.modes=null;tTasks()};
+ $('#kU').onchange=()=>{keep();sel.unit=$('#kU').value;sel.modes=null;tTasks()};
+ $('#kAdd').onclick=e=>{keep();if(!sel.modes.length)return alert(t('e_modes'));
+  tCall('addTask',{group:sel.group||'*',unit:sel.unit,modes:sel.modes,due:sel.due,note:sel.note},e.target).then(j=>{if(!j)return;tD.tasks.push(j.task);sel.note='';tTasks();flashTop(t('taskGiven'))})};
+ document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{if(!confirm(t('delTaskQ')))return;tCall('delTask',{id:b.dataset.dt},b).then(j=>{if(!j)return;tD.tasks=tD.tasks.filter(x=>x.id!==b.dataset.dt);tTasks()})});
 }
-function tView(){
- const rows=tRows.filter(r=>!tGroup||r.group===tGroup);
- const groups=[...new Set(tRows.map(r=>r.group))].sort();
- const ctl=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="speed" style="flex-wrap:wrap">${['',...groups].map(g=>`<button data-g="${esc(g)}" class="${g===tGroup?'on':''}">${esc(g||t('allG'))}</button>`).join('')}</div>
- <div class="row"><button class="btn ghost" id="trf" style="min-height:40px;padding:8px 14px">${t('refresh')}</button><button class="btn ghost" id="tlo" style="min-height:40px;padding:8px 14px">${t('logout')}</button></div></div>`;
- if(tStud){
-  const my=rows.filter(r=>r.name+'|'+r.group===tStud).sort((a,b)=>new Date(b.d)-new Date(a.d));
-  $('#app').innerHTML=`${ctl}<button class="btn ghost" id="tbk" style="margin:8px 0">${t('back2')}</button><h2>${esc(my[0]?my[0].name:'')} <span class="hint">· ${esc(my[0]?my[0].group:'')}</span></h2>
-  <div class="scroll"><table class="tt stack"><thead><tr><th>${t('when')}</th><th>${t('task')}</th><th class="num">${t('res')}</th><th>${t('mist')}</th></tr></thead><tbody>${my.map(r=>`<tr><td>${esc(fmtD(r.d))}</td><td>${esc(ulabel(r.unit))}<br><span class="hint">${esc(L[lang][r.mode]||r.mode)}</span></td><td class="num"><b class="${r.pct>=80?'okc':r.pct<50?'badc':''}">${r.pct}%</b><br><span class="hint">${r.score}/${r.total}</span></td><td class="mi">${esc(r.miss)}</td></tr>`).join('')}</tbody></table></div>`;
-  $('#tbk').onclick=()=>{tStud=null;tView()};
+function flashTop(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
+
+function tResults(){
+ const all=tD.scores.map(s=>Object.assign({},s,{key:s.login}));
+ const rows=all.filter(r=>!tGroup||r.group===tGroup);
+ const groups=[...new Set([...all.map(r=>r.group),...groupsOf()])].filter(Boolean).sort();
+ const ctl=`<div class="speed" style="flex-wrap:wrap;margin-bottom:6px">${['',...groups].map(g=>`<button data-g="${esc(g)}" class="${g===tGroup?'on':''}">${esc(g||t('allG'))}</button>`).join('')}</div>`;
+ if(tStud){const my=rows.filter(r=>r.key===tStud);const u=tD.users.find(x=>x.login===tStud)||{name:my[0]?my[0].name:tStud,group:my[0]?my[0].group:''};
+  $('#tb').innerHTML=`${ctl}<button class="btn ghost" id="tbk" style="margin:8px 0">${t('back2')}</button><h2>${esc(u.name)} <span class="hint">· ${esc(u.group)}</span></h2>${statLine(my)}${resultsTable(my)}`;
+  $('#tbk').onclick=()=>{tStud=null;tResults()};
  }else{
-  const by={};rows.forEach(r=>{const k=r.name+'|'+r.group;(by[k]=by[k]||[]).push(r)});
-  const st=Object.entries(by).map(([k,a])=>({k,name:a[0].name,group:a[0].group,n:a.length,avg:Math.round(a.reduce((s,r)=>s+r.pct,0)/a.length),last:a.reduce((m,r)=>new Date(r.d)>new Date(m)?r.d:m,a[0].d)})).sort((a,b)=>new Date(b.last)-new Date(a.last));
+  const by={};rows.forEach(r=>{(by[r.key]=by[r.key]||[]).push(r)});
+  students().filter(s=>!tGroup||s.group===tGroup).forEach(s=>{by[s.login]=by[s.login]||[]});
+  const st=Object.entries(by).map(([k,a])=>{const u=tD.users.find(x=>x.login===k);return{k,name:u?u.name:a[0].name,group:u?u.group:a[0].group,n:a.length,avg:a.length?Math.round(a.reduce((s,r)=>s+r.pct,0)/a.length):null,last:a.length?a.reduce((m,r)=>new Date(r.time)>new Date(m)?r.time:m,a[0].time):null}}).sort((a,b)=>(b.last?new Date(b.last):0)-(a.last?new Date(a.last):0)||a.name.localeCompare(b.name));
   const bu={};rows.forEach(r=>{(bu[r.unit]=bu[r.unit]||[]).push(r.pct)});
   const un=Object.entries(bu).map(([u,a])=>({u,n:a.length,avg:Math.round(a.reduce((s,x)=>s+x,0)/a.length)})).sort((a,b)=>a.avg-b.avg);
-  $('#app').innerHTML=`${ctl}${!rows.length?`<div class="card"><p class="hint" style="margin:0">${t('empty')}</p></div>`:`
-  <h2>${t('stud')} <span class="hint">· ${st.length} ${t('studentsN')}</span></h2>
-  <div class="scroll"><table class="tt stack"><thead><tr><th>${t('name')}</th><th>${t('group')}</th><th class="num">${t('att')}</th><th class="num">${t('avg')}</th><th>${t('last')}</th></tr></thead><tbody>${st.map(x=>`<tr class="click" data-s="${esc(x.k)}" tabindex="0"><td><b>${esc(x.name)}</b></td><td>${esc(x.group)}</td><td class="num">${x.n}</td><td class="num"><span class="bar2"><i style="width:${x.avg}%"></i></span> <b class="${x.avg>=80?'okc':x.avg<50?'badc':''}">${x.avg}%</b></td><td>${esc(fmtD(x.last))}</td></tr>`).join('')}</tbody></table></div>
-  <h2>${t('unitsT')} <span class="hint">· ${t('hard')} ↑</span></h2>
-  <div class="scroll"><table class="tt stack"><thead><tr><th>${t('unit')}</th><th class="num">${t('att')}</th><th class="num">${t('avg')}</th></tr></thead><tbody>${un.map(x=>`<tr><td>${esc(ulabel(x.u))}</td><td class="num">${x.n}</td><td class="num"><span class="bar2"><i style="width:${x.avg}%"></i></span> <b class="${x.avg>=80?'okc':x.avg<50?'badc':''}">${x.avg}%</b></td></tr>`).join('')}</tbody></table></div>`}`;
-  document.querySelectorAll('tr[data-s]').forEach(tr=>{tr.onclick=()=>{tStud=tr.dataset.s;tView();window.scrollTo(0,0)};tr.onkeydown=e=>{if(e.key==='Enter')tr.click()}});
+  const pc=v=>`<span class="bar2"><i style="width:${v}%"></i></span> <b class="${v>=80?'okc':v<50?'badc':''}">${v}%</b>`;
+  $('#tb').innerHTML=`${ctl}${!st.length?`<div class="box"><p class="hint" style="margin:0">${t('empty')}</p></div>`:`
+  <h2>${t('stud')} <span class="hint">· ${st.length}</span></h2>
+  <div class="scroll"><table class="tt stack"><thead><tr><th>${t('name')}</th><th>${t('group')}</th><th class="num">${t('att')}</th><th class="num">${t('avg')}</th><th>${t('last')}</th></tr></thead><tbody>${st.map(x=>`<tr class="click" data-s="${esc(x.k)}" tabindex="0"><td><b>${esc(x.name)}</b></td><td>${esc(x.group)}</td><td class="num">${x.n}</td><td class="num">${x.avg==null?'—':pc(x.avg)}</td><td>${x.last?esc(fmtD(x.last)):'—'}</td></tr>`).join('')}</tbody></table></div>
+  ${un.length?`<h2>${t('unitsT')} <span class="hint">· ${t('hard')} ↑</span></h2>
+  <div class="scroll"><table class="tt stack"><thead><tr><th>${t('unit')}</th><th class="num">${t('att')}</th><th class="num">${t('avg')}</th></tr></thead><tbody>${un.map(x=>{const ui=unitInfo(x.u);return `<tr><td>${esc(ui?ui.label:x.u)}</td><td class="num">${x.n}</td><td class="num">${pc(x.avg)}</td></tr>`}).join('')}</tbody></table></div>`:''}`}`;
+  document.querySelectorAll('tr[data-s]').forEach(tr=>{tr.onclick=()=>{tStud=tr.dataset.s;tResults();window.scrollTo(0,0)};tr.onkeydown=e=>{if(e.key==='Enter')tr.click()}});
  }
- document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tGroup=b.dataset.g;tStud=null;tView()});
- $('#trf').onclick=()=>{tRows=null;tLoad(store.get('p1teacher'))};
- $('#tlo').onclick=()=>{store.set('p1teacher',null);tRows=null;tStud=null;go('')};
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tGroup=b.dataset.g;tStud=null;tResults()});
 }
 
 /* ---------- routing ---------- */
 function go(h){window.scrollTo(0,0);if(h){location.hash=h}else if(location.hash.length>1){location.hash=''}else route()}
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route());
 function route(){
  if(window.speechSynthesis)speechSynthesis.cancel();
- if(location.hash==='#teacher')return teacher();
- if(!student)return login();
- const h=location.hash.slice(1);state={};
+ if(!me)return loginPage(location.hash==='#first');
+ const role=me.user.role,h=location.hash.slice(1);state={};
  const m=h.match(/^([de]?)([ur])(\d+)(?:-([a-z]+))?$/);
- if(!m){ctx=null;return home()}
- book=BOOKS[m[1]||'p'];const key=m[1]+m[2]+m[3];const num=+m[3];
- if(m[2]==='u'){const u=book.units.find(x=>x.n===num);if(!u)return home();ctx={kind:'unit',key,units:[u],label:`${u.code?'Lesson '+u.code:t('unit')+' '+u.n}: ${u.title}`,sub:book.name+' · '+uname(u)}}
- else{const r=book.rev[num-1];if(!r)return home();ctx={kind:'rev',key,units:unitsIn(r),label:`${book.revName||'Review'} ${num}`,sub:`${book.name} · ${t('units')} ${r[0]}–${r[1]}`}}
+ const ui=m&&unitInfo(m[1]+m[2]+m[3]);
+ if(!ui){ctx=null;if(h!=='books'&&role==='teacher')return teacher();if(h!=='books'&&role==='parent')return parentHome();return home()}
+ book=ui.bk;const key=m[1]+m[2]+m[3];
+ ctx={kind:ui.kind,key,units:ui.units,label:ui.kind==='unit'?ui.short:ui.short,sub:ui.sub};
  if(m[4]){state.mode=m[4];return run(m[4])}
  unitPage();
 }
 function home(){
- cover(book.name+' — '+t('trainer'),t('sub'),false);
- $('#app').innerHTML=`<p class="hint" style="margin:0">${t('student')}: <b>${esc(student.name)}</b> · ${esc(student.group)} · <button id="chg" style="border:0;background:none;color:var(--teal);text-decoration:underline;padding:4px;min-height:36px">${t('change')}</button></p><div class="books" role="group" aria-label="${t('bookL')}">${Object.values(BOOKS).map(b=>`<button data-b="${b.id}" class="${b===book?'on':''}"><b>${esc(b.name)}</b><span>${b.level} · ${b.units.length} units</span></button>`).join('')}</div>
+ const role=me.user.role;
+ cover(book.name+' — '+t('trainer'),t('sub'),role!=='student');
+ if(role!=='student')$('#bk').onclick=()=>go('');
+ const tasks=role==='student'&&myD?myD.tasks.slice().reverse():[];
+ const open=tasks.filter(tk=>{const s=taskStat(tk,myD.scores);return s.done<s.all}),closed=tasks.filter(tk=>!open.includes(tk));
+ $('#app').innerHTML=`${userBar()}
+ ${role==='student'?`<h2 style="margin-top:6px">${t('myTasks')}</h2>${!myD?`<p class="hint">${t('loading')}</p>`:tasks.length?`<div class="tasks">${[...open,...closed].map(tk=>taskCard(tk,myD.scores,true)).join('')}</div>`:`<p class="hint">${t('noTasksSt')}</p>`}`:''}
+ <div class="books" role="group" aria-label="${t('bookL')}">${Object.values(BOOKS).map(b=>`<button data-b="${b.id}" class="${b===book?'on':''}"><b>${esc(b.name)}</b><span>${b.level} · ${b.units.length} units</span></button>`).join('')}</div>
  <h2>${t('units')}</h2><div class="grid">${book.units.map(u=>`<button class="tile" data-h="${book.pre}u${u.n}"><span class="no">${u.code||u.n}</span>${u.type?`<span class="tag ${u.type}">${t(u.type.toUpperCase())}</span>`:''}<span class="nm">${esc(u.title)}</span>${uname(u)!==u.title?`<span class="tr">${esc(uname(u))}</span>`:''}${starHtml(starsFor(book.pre+'u'+u.n))}</button>`).join('')}</div>
  <h2>${t('reviews')}</h2><div class="grid">${book.rev.map((r,i)=>`<button class="tile rev" data-h="${book.pre}r${i+1}"><span class="no">${book.revName?"F":"R"}${i+1}</span><span class="nm">${book.revName||"Review"} ${i+1}</span><span class="tr">${t('units')} ${r[0]}–${r[1]}</span>${starHtml(starsFor(book.pre+'r'+(i+1)))}</button>`).join('')}</div>
  <p class="note">${t('note')}</p>`;
+ bindBar();bindTasks();
  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>go(b.dataset.h));
  document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{book=BOOKS[b.dataset.b];try{localStorage.setItem('p1book',book.id)}catch(e){};home()});
- $('#chg').onclick=()=>{if(!confirm(lang==='ru'?'Сменить ученика? Прогресс на этом устройстве будет очищен.':"O'quvchini almashtirasizmi? Bu qurilmadagi natijalar o'chiriladi."))return;student=null;store.set('p1student',null);try{for(const k of Object.keys(localStorage))if(k.startsWith('p1:'))localStorage.removeItem(k)}catch(e){}login()};
+ if(role==='student'&&!myD)loadMy().then(j=>{if(j.ok&&me&&!location.hash.slice(1))home()}).catch(()=>{});
 }
+
 const MODES={vocab:[['cards','card'],['quiz','check'],['rquiz','check'],['match','link'],['spell','pen'],['scram','abc']]};
 function unitPage(){
  cover(ctx.label,ctx.sub,true);
  const best=store.get('p1:'+ctx.key)||{};
- const tile=([k,ic])=>`<button class="mode" data-m="${k}"><span class="ic">${IC[ic]}</span><b>${t(k)}</b><span>${t(k+'D')}</span>${best[k]!=null?`<span class="pct">${t('best')}: ${best[k]}%</span>`:''}</button>`;
- const us=ctx.units,hasV=words(us).length>0,hasG=us.some(u=>u.grammar),hasF=us.some(u=>u.forms),hasR=us.some(u=>u.reading);
- const gm=[hasG&&['gram','gram'],hasF&&['form','pen'],hasR&&['read','book']].filter(Boolean);
- const listen=[book.id==='p'&&ctx.kind==='unit'&&us[0].n===0&&['abc','abc'],hasV&&['lw','ear'],hasG&&['dict','ear'],hasR&&['lt','ear']].filter(Boolean);
+ const asg=new Set(me&&me.user.role==='student'&&myD?myD.tasks.filter(tk=>tk.unit===ctx.key).flatMap(tk=>tk.modes):[]);
+ const tile=([k,ic])=>`<button class="mode${asg.has(k)?' asg':''}" data-m="${k}"><span class="ic">${IC[ic]}</span><b>${t(k)}${asg.has(k)?` <span class="tag r" style="vertical-align:middle">${t('asgTag')}</span>`:''}</b><span>${t(k+'D')}</span>${best[k]!=null?`<span class="pct">${t('best')}: ${best[k]}%</span>`:''}</button>`;
+ const us=ctx.units,av=availModes(book,us,ctx.kind),hasV=av.vocab.length>0,gm=av.gram,listen=av.listen;
  const rule=ctx.kind==='unit'&&us[0].rule&&us[0].type!=='v'?`<div class="rule"><b>${t('rule')}</b>${esc(us[0].rule[lang])}</div>`:'';
  $('#app').innerHTML=`${hasV?`<h2>${t('vocabH')}</h2><p class="sect">${us.flatMap(u=>(u.vocab||[]).map(v=>v[0])).map(esc).join(' · ')}</p><div class="modes">${MODES.vocab.map(tile).join('')}</div>`:''}
  ${gm.length?`<h2>${t('gramH')}</h2>${rule}<div class="modes">${gm.map(tile).join('')}</div>`:''}
@@ -448,7 +647,7 @@ function reading(mode){
   result(rd.qs.length,ok,miss)};
 }
 route();
-flush();if(student)pullBest();
+if(me&&me.user.role==='student')flush();
 }
 </script>
 </body>
